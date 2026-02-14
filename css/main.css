@@ -1,0 +1,251 @@
+.transition, .transform, .animation {
+    border: 2px solid cadetblue;
+    margin: 1rem 0;
+}
+
+.box {
+    width: 200px;
+    height: 200px;
+}
+
+.b1 {
+    background-color: lightblue;
+}
+
+.b2 {
+    background-color: lightcoral;
+}
+
+.b3 {
+    background-color: lightgreen;
+}
+
+.b4 {
+    background-color: plum;
+}
+
+/* CSS transitions */
+
+.transition .b1:hover{
+    width: 400px;
+}
+
+.transition .b1{
+    /* transition-property: width;
+    transition-duration: 0.5s; */
+
+    /* starts with the transition > targets the width > will take 0.5 seconds duration > duration deley */
+    /* transition: width 0.5s 1s; */
+    /* transition: width 1s 0.5s; */
+
+    /* using cubic-bezier to create transition */
+    transition: width 1s cubic-bezier(.01,1.71,.31,.3) 0.5s;
+}
+
+.transition .b2:hover{
+    width: 400px;
+    height: 400px;
+}
+
+.transition .b2{ 
+    /* transition: width 0.5s, height 0.5s; */
+    /* Samething as: */
+    transition: all 0.5s;
+}
+
+/* on hover, change the width and height to 400px and start changing the width once height is done increasing */
+
+.transition .b3:hover {
+    width: 400px;
+    height: 400px;
+}
+
+.transition .b3 {
+    transition: height 0.5s, width 0.5s 0.5s;
+}
+
+/* on hover change the background color and radius */
+
+.transition .b4:hover {
+    background-color: blueviolet;
+    border-radius: 50%;
+}
+
+.transition .b4 {
+    transition: all 1s;
+}
+
+/* CSS Transform */
+
+.transform .box{
+    transition: all 1s 0.2s;
+}
+
+.transform .b1:hover {
+    /* by default its z but you can have fun with x*/
+    transform: rotate(180deg);
+}
+
+.transform .b1{
+    transform-origin: bottom right;
+}
+
+.transform .b2:hover{
+    /* pushed the square out x and y */
+    transform: translate(20px, 20px);
+    transform: translate(-500px, 0px);
+    /* or you can do translateX(-500px) */
+    transform: translate(20px);
+}
+
+.transform .b3:hover{
+    /* above 0 = positive */
+    /* transform: scale(30); */
+
+    /* below 0 = negative */
+    /* transform: scale(.3); */
+
+    /* 0 = no longer exists */
+    /* transform: scale(0); */
+
+    /* 1 = nothing and the format is x, y */
+    transform: scale(1, 2)
+}
+
+.transform .b3{
+    transform: scaleX(2);
+}
+
+.transform .b4:hover{
+    /* skewing tilts it and translate moves it only on the y axis */
+    transform: skew(20deg) translateY(20px);
+}
+
+/* CSS animation */
+
+@keyframes changebg{
+    from{
+        background-color: lemonchiffon;
+    }
+    to{
+        background-color: orchid;
+    }
+}
+
+.animation .b1{
+    animation-name: changebg;
+    animation-duration: 3s;
+    animation-delay: 1s;
+    animation-iteration-count: 2;
+    /* stops the animation at blue */
+    /* animation-fill-mode: backwards; */
+    /* stops the animation at orchid */
+    animation-fill-mode: forwards;
+}
+
+@keyframes moveAround{
+    0%{
+        transform: translate(0,0);
+    }
+    25%{
+        transform: translate(200px,0);
+    }
+    50%{
+        transform: translate(200px,200px);
+    }
+    75%{
+        transform: translate(0px,200px);
+    }
+    100%{
+        transform: translate(0,0);
+    }
+}
+
+.animation .b2{
+    /* animation-name: moveAround;
+    animation-duration: 4s;
+    animation-delay: 1s; */
+    /* make the animation go forever */
+    /* animation-iteration-count: infinite; */
+    /* makes it go the other way */
+    /* animation-direction: alternate; */
+
+    /* animation: name duration timining-function delay iteration-count direction fill-mode; */
+    animation: moveAround 4s 1s infinite alternate;
+}
+
+.animation .b2:hover {
+    /* will pause the animation on hover */
+    animation-play-state: paused;
+}
+
+/* how to squish
+.cat .c1:hover{
+    /* starts with x and then goes to y (wight then height) */
+    /* transform: scale(1.3,05);
+    transform: scaleY(0.5); */
+    /* scales it 4 times */
+    /* transform: scale(4) rotate(1turn); */
+/* } */
+
+/* How to make a character jump */
+.jump .b1 {
+  width: 100px;
+  height: 100px;
+  background-color: indianred;
+}
+
+.jump .b1:hover {
+  animation-name: jump;
+  animation-duration: 2s;
+}
+@keyframes jump {
+  10%,
+  25% {
+    transform: scale(1.3, 0.7);
+  }
+
+  50% {
+    transform: scale(0.5, 2) translate(0, -200px);
+  }
+
+  60% {
+    transform: scale(1, 1) translate(0, 0);
+  }
+
+  75% {
+    transform: scale(1.3, 0.7) translate(0, 0);
+  }
+
+  85% {
+    transform: scale(1, 1) translate(0, 0);
+  }
+}
+
+/* How to make something swig */
+@keyframes swing {
+  /* These styles will be applied throughout the animation */
+  0%,
+  100% {
+    border-radius: 50%;
+    transform-origin: 0 -100px;
+  }
+
+  0% {
+    transform: rotate(77deg);
+  }
+
+  100% {
+    transform: rotate(-45deg);
+  }
+}
+
+.swing {
+  animation-name: swing;
+  animation-duration: 2s;
+  animation-delay: 2s;
+  /* To make it go back and forth
+  animation-iteration-count: infinite;
+  animation-direction: alternate; */
+  animation-iteration-count: infinite;
+}
